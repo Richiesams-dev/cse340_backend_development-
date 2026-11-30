@@ -4,6 +4,7 @@ import {
   getUpcomingProjects,
   getProjectDetails,
   createProject,
+  updateProject,
 } from "../models/projects.js";
 import { getAllOrganizations } from "../models/organizations.js";
 import { getCategoriesByProjectId } from "../models/categories.js";
@@ -95,6 +96,44 @@ const processNewProjectForm = async (req, res) => {
   }
 };
 
+const showEditProjectForm = async (req, res) => {
+  const projectId = req.params.id;
+  const projectDetails = await getProjectDetails(projectId);
+  const organizations = await getAllOrganizations();
+  const title = "Edit Service Project";
+
+  res.render("edit-project", { title, projectDetails, organizations });
+};
+
+const processEditProjectForm = async (req, res) => {
+  const projectId = req.params.id;
+
+  // Check for validation errors first
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    errors.array().forEach((error) => {
+      req.flash("error", error.msg);
+    });
+
+    // Redirect back to the edit project form
+    return res.redirect(`/edit-project/${projectId}`);
+  }
+
+  const { title, description, location, date, organizationId } = req.body;
+
+  await updateProject(
+    projectId,
+    title,
+    description,
+    location,
+    date,
+    organizationId,
+  );
+
+  req.flash("success", "Service project updated successfully!");
+  res.redirect(`/project/${projectId}`);
+};
+
 // Export any controller functions
 export {
   showProjectsPage,
@@ -102,4 +141,6 @@ export {
   showNewProjectForm,
   processNewProjectForm,
   projectValidation,
+  showEditProjectForm,
+  processEditProjectForm,
 };

@@ -1,0 +1,63 @@
+<%
+  // The date picker needs YYYY-MM-DD
+  const projectDate = projectDetails.project_date
+    ? new Date(projectDetails.project_date).toLocaleDateString('en-CA')
+    : '';
+%>
+
+<h1>Edit Service Project</h1>
+
+<form action="/edit-project/<%= projectDetails.project_id %>" method="post">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" value="<%= projectDetails.title %>" required>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" required><%= projectDetails.description %></textarea>
+
+  <label for="location">Location</label>
+  <input type="text" id="location" name="location" value="<%= projectDetails.location %>" required>
+
+  <label for="date">Date</label>
+  <input type="date" id="date" name="date" value="<%= projectDate %>" required>
+
+  <label for="organizationId">Organization</label>
+  <select id="organizationId" name="organizationId" required>
+    <% organizations.forEach((org) => { %>
+      <option value="<%= org.organization_id %>"
+        <%= org.organization_id === projectDetails.organization_id ? 'selected' : '' %>>
+        <%= org.name %>
+      </option>
+    <% }); %>
+  </select>
+
+  <button type="submit">Save Changes</button>
+</form><% // The date picker needs YYYY-MM-DD const projectDate=projectDetails.project_date ? new
+    Date(projectDetails.project_date).toLocaleDateString('en-CA') : '' ; %>
+
+    <h1>Edit Service Project</h1>
+
+    <form action="/edit-project/<%= projectDetails.project_id %>" method="post">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="<%= projectDetails.title %>" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required><%= projectDetails.description %></textarea>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" value="<%= projectDetails.location %>" required>
+
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" value="<%= projectDate %>" required>
+
+        <label for="organizationId">Organization</label>
+        <select id="organizationId" name="organizationId" required>
+            <% organizations.forEach((org)=> { %>
+                <option value="<%= org.organization_id %>" <%=org.organization_id===projectDetails.organization_id
+                    ? 'selected' : '' %>>
+                    <%= org.name %>
+                </option>
+                <% }); %>
+        </select>
+
+        <button type="submit">Save Changes</button>
+    </form>
