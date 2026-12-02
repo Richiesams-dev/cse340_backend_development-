@@ -29,6 +29,8 @@
                 </a>
                 <% }); %>
         </p>
-        <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
+        <% if (user && user.role_name==='admin' ) { %>
+            <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
+            <% } %>
     </main>
     <%- include('partials/footer') %>
