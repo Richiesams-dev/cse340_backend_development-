@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { createUser, authenticateUser } from "../models/users.js";
+import { createUser, authenticateUser, getAllUsers } from "../models/users.js";
 
 const showUserRegistrationForm = (req, res) => {
   res.render("register", { title: "Register" });
@@ -14,7 +14,7 @@ const processUserRegistrationForm = async (req, res) => {
     const passwordHash = await bcrypt.hash(password, salt);
 
     // Create the user in the database
-    const userId = await createUser(name, email, passwordHash);
+    await createUser(name, email, passwordHash);
 
     // Redirect to the home page after successful registration
     req.flash("success", "Registration successful! Please log in.");
@@ -103,12 +103,23 @@ const requireRole = (role) => {
     // Check if user's role matches the required role
     if (req.session.user.role_name !== role) {
       req.flash("error", "You do not have permission to access this page.");
-      return res.redirect("/");
+      return res.redirect("/dashboard");
     }
 
     // User has required role, continue
     next();
   };
+};
+
+const showUsersPage = async (req, res) => {
+  try {
+    const users = await getAllUsers();
+    res.render("users", { title: "Registered Users", users });
+  } catch (error) {
+    console.error("Error loading users:", error);
+    req.flash("error", "Could not load users. Please try again.");
+    res.redirect("/dashboard");
+  }
 };
 
 export {
@@ -120,4 +131,5 @@ export {
   requireLogin,
   showDashboard,
   requireRole,
+  showUsersPage
 };

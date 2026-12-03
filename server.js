@@ -76,13 +76,6 @@ app.use((req, res, next) => {
 // Use the imported router to handle routes
 app.use(router);
 
-// Test route for 500 errors
-app.get("/test-error", (req, res, next) => {
-  const err = new Error("This is a test error");
-  err.status = 500;
-  next(err);
-});
-
 // Catch-all route for 404 errors
 app.use((req, res, next) => {
   const err = new Error("Page Not Found");

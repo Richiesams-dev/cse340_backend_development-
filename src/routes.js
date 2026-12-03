@@ -38,7 +38,8 @@ import {
   processLogout,
   requireLogin,
   showDashboard,
-  requireRole
+  requireRole,
+  showUsersPage
 } from "./controllers/users.js";
 import { testErrorPage } from "./controllers/errors.js";
 
@@ -144,6 +145,8 @@ router.post("/login", processLoginForm);
 router.get("/logout", processLogout);
 
 router.get("/dashboard", requireLogin, showDashboard);
+
+router.get("/users", requireRole("admin"), showUsersPage);
 
 // error-handling routes
 router.get("/test-error", testErrorPage);
