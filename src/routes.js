@@ -18,6 +18,8 @@ import {
   projectValidation,
   showEditProjectForm,
   processEditProjectForm,
+  processVolunteerSignup,
+  processVolunteerRemoval
 } from "./controllers/projects.js";
 import {
   showCategoriesPage,
@@ -55,6 +57,11 @@ router.get("/organization/:id", showOrganizationDetailsPage);
 
 // Route for service project details page
 router.get("/project/:id", showProjectDetailsPage);
+
+
+// Routes to volunteer for or leave a project (login required)
+router.post("/project/:id/volunteer", requireLogin, processVolunteerSignup);
+router.post("/project/:id/unvolunteer", requireLogin, processVolunteerRemoval);
 
 // Route for category details page
 router.get("/category/:id", showCategoryDetailsPage);

@@ -1,4 +1,11 @@
 // Import any needed model functions
+
+import {
+  addVolunteer,
+  removeVolunteer,
+  isUserVolunteering,
+} from "../models/volunteers.js";
+
 import { body, validationResult } from "express-validator";
 import {
   getUpcomingProjects,
@@ -58,7 +65,12 @@ const showProjectDetailsPage = async (req, res) => {
   const categories = await getCategoriesByProjectId(projectId);
   const title = "Service Project Details";
 
-  res.render("project", { title, project, categories });
+  // Only check volunteer status when someone is logged in
+  const isVolunteering = req.session.user
+    ? await isUserVolunteering(req.session.user.user_id, projectId)
+    : false;
+
+  res.render("project", { title, project, categories, isVolunteering });
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -134,6 +146,38 @@ const processEditProjectForm = async (req, res) => {
   res.redirect(`/project/${projectId}`);
 };
 
+const processVolunteerSignup = async (req, res) => {
+  const projectId = req.params.id;
+
+  try {
+    await addVolunteer(req.session.user.user_id, projectId);
+    req.flash("success", "You are now volunteering for this project!");
+  } catch (error) {
+    console.error("Error adding volunteer:", error);
+    req.flash("error", "There was an error signing you up.");
+  }
+
+  res.redirect(`/project/${projectId}`);
+};
+
+const processVolunteerRemoval = async (req, res) => {
+  const projectId = req.params.id;
+
+  try {
+    await removeVolunteer(req.session.user.user_id, projectId);
+    req.flash("success", "You are no longer volunteering for this project.");
+  } catch (error) {
+    console.error("Error removing volunteer:", error);
+    req.flash("error", "There was an error removing you.");
+  }
+
+  // Go back to the dashboard if the request came from there
+  if (req.body.returnTo === "dashboard") {
+    return res.redirect("/dashboard");
+  }
+  res.redirect(`/project/${projectId}`);
+};
+
 // Export any controller functions
 export {
   showProjectsPage,
@@ -143,4 +187,6 @@ export {
   projectValidation,
   showEditProjectForm,
   processEditProjectForm,
+  processVolunteerSignup,
+  processVolunteerRemoval
 };

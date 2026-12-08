@@ -163,6 +163,16 @@ a:hover {
     color: var(--teal-dark);
 }
 
+.link-button {
+    background: none;
+    border: none;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+}
+
 /* Lists in the content area display as a responsive grid of tiles */
 main ul {
     list-style: none;
